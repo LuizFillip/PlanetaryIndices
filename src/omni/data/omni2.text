@@ -310,15 +310,20 @@ WORD  FORMAT FILL Value   MEANING                     UNITS/COMMENTS
   in the RTN system.
                                     
   --------------------------------------------------------------------------
+Related data and directories:
+SPDF Data and Orbits Services <http://spdf.gsfc.nasa.gov/>
 
+-------------------------------------------
   Acknowledgement:
 
- Use of these data in publications should be accompanied at minimum by
- acknowledgements of the GSFC/SPDF and OMNIWeb.   
-             
+ Use of these data in publications should be accompanied by
+ acknowledgements of the 
+Space Physics Data Facility(SPDF) and
 -------------------------------------------------------------------------
-SPDF contact:
- Dr. N. Papitashvili  E-mail: natalia.e.papitashvili@nasa.gov
-    
----------------------------------------------------------------------
--------------------------------------------------------------------------------- 
+SPDF Contact: Natalia Papitashvili <Natalia.E.Papitashvili@nasa.gov>
+
+---------------------------------------------------------------------------
+Authorizing NASA Official:  R.M. Candey, Head, SPDF, NASA Goddard Space Flight Center
+                        e-mail:  Robert.m.candey@nasa.gov
+-----------------------------------------------------------------
+___________________________________________________________________________________
