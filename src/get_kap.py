@@ -147,8 +147,3 @@ def get_kpap(dn):
     ae = GEOPHYSICAL_INDICES[44+dn.hour, day_index]
 
     return kp, ap, f107, f107a, f107p, daily_kp, daily_ap, dst, ae, ap1
-
-
-dn = datetime(2014, 1, 1)
-
-get_kpap(dn)
