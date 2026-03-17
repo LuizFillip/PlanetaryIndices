@@ -156,7 +156,7 @@ import numpy as np
 
 # Ideal: geophysical_indices.py expõe fetch() que usa cache em disco (mtime + npy)
 # Se você só tem generate_kpap(), use ela, mas fetch() é melhor.
-from geophysical_indices import fetch  # <- recomendado
+from indices import fetch  # <- recomendado
 
 
 EPOCH = datetime(1932, 1, 1)
@@ -299,3 +299,14 @@ def get_kpap(dn: datetime):
     ae = gi[44 + dn.hour, day_index]
 
     return kp, ap, f107, f107a, f107p, daily_kp, daily_ap, dst, ae, ap1
+
+def test_dn():
+    import datetime as dt 
+    
+    dn = dt.datetime(2019,2,1)
+    get_kpap(dn)
+    
+import core as c 
+
+
+
