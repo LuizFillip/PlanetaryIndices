@@ -1,8 +1,7 @@
 import base as b 
 import matplotlib.pyplot as plt
 import datetime as dt 
-import plotting as pl 
- 
+import indices as pl 
 
     
 def plot_high_resolution(
@@ -28,38 +27,33 @@ def plot_high_resolution(
     pl.plot_SymH(
         ax[1], 
         ds,
-        ylim = [-40, 50],
+        ylim = [-70, 30],
         step = 30
         )
     
     pl.plot_magnetic_fields(
         ax[2], 
         ds, 
-        ylim = 20, 
-        step = 10, 
+        ylim = 10, 
+        step = 5, 
         by = False
         )
     
     pl.plot_auroral(
-        ax[3], ds, 
-        vmax = 1500, step = 300)
+        ax[3], 
+        ds, 
+        vmax = 1500, 
+        step = 300
+        )
+     
+     
+    fig.align_ylabels()
      
     
-    # ax[-1].plot(ds['field'])
- 
-    fig.align_ylabels()
-    
-    # b.axes_hour_format(
-    #      ax[-1], 
-    #      locator = 24, 
-    #      tz = "UTC"
-    #      )
-    
-    # ax[-1].set(xlabel =  'Universal time')
-    
-    # b.adding_dates_on_the_top( ax[0])
-    
-    b.format_days_axes(ax[-1])
+    b.format_days_axes(
+        ax[-1], 
+        freq = 1
+        )
     
     return fig 
 
@@ -67,15 +61,25 @@ def plot_high_resolution(
 def main():
     
     import core as c  
-    
+    import pandas as pd 
     
 
-  
-    start = dt.datetime(2016, 12, 25)
-    end = dt.datetime(2017, 1, 9)
+      
+    start = dt.datetime(2021, 1, 23)
+    end = dt.datetime(2021, 1, 29)
     
-    df = c.high_omni(start.year)
-     
+    
+    if start.year != end.year:
+        out = []
+        for year in [start.year, end.year]:
+            
+            out.append(c.high_omni(year))
+        df = pd.concat(out).sort_index()
+    else:
+        print(True)
+        df = c.high_omni(start.year)
+    
+   
     df = b.sel_dates(df, start, end)
      
     fig = plot_high_resolution(df)
