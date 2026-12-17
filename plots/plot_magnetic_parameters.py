@@ -156,14 +156,22 @@ def plot_kp(ax, df, width = 0.1, color = 'b'):
         yticks = np.arange(0, 9, 2)
         )
     
-    ax.axhline(3, lw = 1, color = color, 
-               linestyle = '--')
+    ax.axhline(
+        3, lw = 1, 
+        color = color, 
+        linestyle = '--'
+        )
  
     return None 
 
 
 
-def plot_kp_by_disturbed_level(ax, df, start, end):
+def plot_kp_by_disturbed_level(
+        ax, df,
+        start, 
+        end, 
+        legend = True
+        ):
 
 
     df = b.sel_dates(df, start, end)
@@ -187,13 +195,15 @@ def plot_kp_by_disturbed_level(ax, df, start, end):
         yticks = np.arange(0, 10, 3),
         ylabel = 'Kp'
         )
- 
-    ax.legend(ncol = 2)
+    
+    if legend():
+        ax.legend(ncol = 2)
     
     return None 
 
 def plot_kp_by_range(
-        ax, dn, 
+        ax, 
+        dn, 
         before = 4, 
         forward = 4
         ):
@@ -203,7 +213,7 @@ def plot_kp_by_range(
         b = before, 
         f = forward
         )
-    ds = ds.resample('3H').mean() 
+    ds = ds.resample('3h').mean() 
     
     ax.bar(
         ds.index, 

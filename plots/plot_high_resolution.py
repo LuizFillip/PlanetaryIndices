@@ -65,8 +65,8 @@ def main():
     
 
       
-    start = dt.datetime(2021, 1, 23)
-    end = dt.datetime(2021, 1, 29)
+    start = dt.datetime(2021, 2, 10)
+    end = dt.datetime(2021, 2, 29)
     
     
     if start.year != end.year:
@@ -75,8 +75,7 @@ def main():
             
             out.append(c.high_omni(year))
         df = pd.concat(out).sort_index()
-    else:
-        print(True)
+    else: 
         df = c.high_omni(start.year)
     
    

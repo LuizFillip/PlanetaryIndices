@@ -17,12 +17,12 @@ def load_indices(dn):
     
     return ds
 
-def plot_epbs(ax, dn, sector = -50):
+def plot_epbs(ax, dn, sector = -50, root = 'D:\\'):
     
     df = pb.concat_files(
         dn, 
         days = 2, 
-        root = 'E:\\', 
+        root = root, 
         hours = 12, 
         remove_noise = True
         )
